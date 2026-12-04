@@ -24,8 +24,8 @@ poetry run python manage.py rqworker default
 
 Use the same repo for **two** Railway services, both with `DATABASE_URL`, `REDIS_URL`, and the same env as the web app:
 
-- **Web:** `./start.sh`
-- **Worker:** `.venv/bin/python manage.py rqworker default`
+- **Web:** `./start.sh` (Railway service name: `spanish-worksheets`, the main server)
+- **Worker:** `.venv/bin/python manage.py rqworker default` (Railway service name: `capable-cooperation`, the RQ worker)
 
 Do not start an RQ worker from the web service. Without the worker service, jobs accumulate in Redis and emails are never sent, while HTTP clients may still see `202 Accepted`.
 
