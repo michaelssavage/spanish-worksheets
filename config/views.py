@@ -17,10 +17,12 @@ def health(request):
         return JsonResponse({"redis": "ok", "workers_on_default": 0}, status=503)
 
     on_default = [w for w in workers if "default" in w.queue_names()]
+    queue_names = sorted({name for w in workers for name in w.queue_names()})
     payload = {
         "redis": "ok",
         "workers_total": len(workers),
         "workers_on_default": len(on_default),
+        "queues": queue_names,
     }
     return JsonResponse(payload, status=200 if on_default else 503)
 
